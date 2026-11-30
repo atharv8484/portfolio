@@ -409,6 +409,10 @@
       text-align: center
     }
 
+    [data-sec="faqs"] > h1 {
+      text-align: center
+    }
+
     .card,
     [data-sec] {
       color: #d3eaf4;
@@ -514,6 +518,66 @@
       margin: 0;
       display: grid;
       gap: 8px
+    }
+
+    .strengths-heading {
+      font-size: clamp(40px, 6vw, 56px);
+      margin-bottom: 16px
+    }
+
+    .strength-list {
+      display: grid;
+      gap: 16px;
+      list-style: decimal;
+      padding-left: 1.5em;
+      margin: 0 0 24px;
+      text-align: left;
+      width: min(100%, 620px);
+      align-self: center;
+      counter-reset: strength
+    }
+
+    .strength-list li {
+      list-style: decimal
+    }
+
+    .about-tools {
+      align-items: center;
+      gap: 14px
+    }
+
+    .tools-heading {
+      margin: 0;
+      font: 800 clamp(32px, 5vw, 44px)/1.1 "Baloo 2", sans-serif;
+      color: #c6f3ff
+    }
+
+    .tools-intro {
+      max-width: 540px;
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.6;
+      font-weight: 500;
+      text-align: center
+    }
+
+    .about-tools .chips {
+      justify-content: center;
+      max-width: 680px;
+      gap: 10px
+    }
+
+    .about-tools .chips li {
+      padding: 7px 15px;
+      border-color: rgba(170, 231, 255, .55);
+      background: linear-gradient(135deg, rgba(33, 157, 204, .24), rgba(255, 255, 255, .08));
+      box-shadow: 0 4px 14px rgba(0, 28, 58, .18);
+      transition: transform .2s ease, background .2s ease
+    }
+
+    .about-tools .chips li:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, rgba(33, 157, 204, .4), rgba(255, 255, 255, .14))
     }
 
     .chips {
@@ -762,6 +826,31 @@
       margin-top: 20px;
     }
 
+    .project-text-toggle {
+      margin: -8px 0 12px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: 700 14px Nunito, sans-serif;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .project-text-toggle:hover,
+    .project-text-toggle:focus-visible {
+      opacity: .75;
+    }
+
+    .project-learning-list > li > p {
+      margin-bottom: 0;
+    }
+
+    .project-learning-list > li + li {
+      margin-top: 0;
+    }
+
     .project-detail > h1 {
       text-align: center;
     }
@@ -770,36 +859,53 @@
       text-align: center;
     }
 
-    .project-gallery {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
+    .project-gallery-wrap {
+      width: 100%;
       margin: 16px 0 22px;
     }
 
-    .project-gallery img,
-    .project-image-placeholder {
+    .project-gallery-track {
+      display: flex;
       width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+      touch-action: pan-y;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .project-gallery-track::-webkit-scrollbar { display: none; }
+    .project-gallery-track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+
+    .project-gallery-slide {
+      display: flex;
+      flex: 0 0 100%;
+      min-width: 0;
+      flex-direction: column;
+      margin: 0;
+      scroll-snap-align: center;
+    }
+
+    .project-gallery-slide img,
+    .project-gallery-wrap > .project-image-placeholder {
+      display: block;
+      width: 100%;
+      max-height: min(58vh, 560px);
+      object-fit: contain;
       border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, .45);
       box-sizing: border-box;
     }
 
-    .project-gallery figure {
-      min-width: 0;
-      margin: 0;
-    }
-
-    .project-gallery figcaption {
+    .project-gallery-slide figcaption {
       padding: 5px 4px 0;
       font-size: 13px;
       text-align: center;
     }
 
-    .project-image-placeholder {
-      grid-column: 1 / -1;
+    .project-gallery-wrap > .project-image-placeholder {
+      aspect-ratio: 16 / 9;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -1122,17 +1228,16 @@
       .scroll-cue { animation: none; }
     }
 
-    @media (max-width: 560px) {
-      .project-gallery {
-        grid-template-columns: 1fr;
-      }
-    }
   
 
 .nav a.credentials-nav {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.nav a.credentials-nav[hidden] {
+  display: none !important;
 }
 
 .admin-backdrop {
@@ -1195,6 +1300,11 @@
 .admin-record-list > button.active { border-color:#8dc9da; background:#dff3f8; color:#0b3b5c; font-weight:800; }
 .admin-record-list > button small { opacity:.65; }
 .admin-record-form { min-width:0; }
+.admin-project-images { grid-column:1/-1; margin-top:16px; padding-top:12px; border-top:1px solid #c4e0e9; }
+.admin-project-images > h3 { margin:0 0 10px; color:#254f65; font:800 16px "Baloo 2",sans-serif; }
+.admin-project-image { margin:0 0 12px; padding:10px; border:1px solid #c4e0e9; border-radius:10px; background:#fff; }
+.admin-project-image > strong { color:#254f65; }
+.admin-project-image .admin-field { margin:8px 0; }
 .admin-record-empty { align-self:stretch; display:grid; place-items:center; color:#607f8e; text-align:center; }
 .admin-item .admin-field:last-child { margin-bottom:0; }
 .admin-delete { padding:5px 9px; border:1px solid #d88d8d; border-radius:7px; background:#fff7f7; color:#923d3d; cursor:pointer; }

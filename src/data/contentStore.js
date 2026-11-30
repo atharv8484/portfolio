@@ -7,7 +7,7 @@ const listeners = new Set();
 
 function read() {
   if (value) return value;
-  try { value = { ...defaultContent, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; }
+  try { value = { showCredentials: false, ...defaultContent, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; }
   catch { value = defaultContent; }
   return value;
 }

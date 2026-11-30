@@ -2,169 +2,280 @@
   "about": [
     {
       "title": "Hi, I am Atharv.",
-      "body": "I love to build things: websites, backend systems, AI tools, and a bit of everything in between. If it is interesting and I can make it work, I want to try it."
+      "body": "I've always felt that the ideas behind anything can do a lot more than what they're usually used for. And when you bring technology into the mix, those ideas can take on whole new meanings and find uses nobody expected."
     },
     {
       "title": "About me",
-      "body": "I am on a gap year in Khargone, Madhya Pradesh, getting ready to join Scaler School of Technology next year. I am using this time to build and learn at my own pace before college.\n\nI run Skateflow, a skating academy that teaches waveboarding, and I take freelance web development and SEO work for local businesses. In my own time I am teaching myself the math behind AI and building Mirrors, a memory system for students.\n\nThe long-term plan is a cross-disciplinary research lab in the spirit of Bell Labs, where curiosity leads and different fields share a room. I am curious about quantum mechanics, Arduino electronics, ethical hacking, and where AI meets music and robotics."
+      "body": "I've been exploring technology for about six years, and my curiosity hasn't faded. It all started during lockdown, learning ethical hacking on my mom's phone and dreaming of becoming a cybersecurity expert. The dreams were wild. They still are, just a little more practical.\n\nIn 9th grade, I started building things with my best friend, Azeem. From AirDrive to an e-commerce project for a local shop, I found myself drawn to the process of turning ideas into something real. Not everything worked out, but every project left me with something to learn.\n\nOver time, my perspective on technology changed. I no longer see it just as a way to solve problems, but as a medium to explore ideas and bring things into existence.\n\nI start with a vision, figure out what it needs, and learn the tools required to build it. I'm still experimenting, still figuring things out, and still chasing ideas that don't always make sense until I start building them."
     },
     {
-      "title": "I consider my strengths to be",
-      "body": "Building things end to end, from backend to screen\nMaking AI systems that stay accurate and clean\nHelping local businesses get found on Google\nTeaching myself hard things and sticking with them\nRunning a real project, Skateflow, on my own",
-      "tools": "Node.js, Express, MongoDB, React, Gemini API, Qdrant, Technical SEO, Copywriting, GSAP and Three.js (learning)"
+      "title": "Strengths",
+      "strengths": [
+        "I have a fighter's mindset. I don't let fear hold back my growth; I face it and push through, even when it's uncomfortable. During a project where I approached local businesses to sell websites, I challenged myself to start conversations despite feeling nervous and anxious. As the person responsible for every decision, I was afraid of taking responsibility, but I kept moving forward. I don't wait for confidence to arrive; I build it through action.",
+        "In a project, I can't guarantee anyone whether it will succeed or fail. But if the project fails, I won't run away from my responsibilities.A similar situation happened when my friend and I were building an e-commerce website. I was responsible for managing the backend, but in the end, I couldn't complete it, and we couldn't launch the website. However, I wasn't afraid to take responsibility for the failure and my mistakes. I was ready to confront the shop owner and explain why we couldn't complete the website.",
+        "I consider my observation skills one of my strengths. I can see possibilities beyond the usual uses of things, notice connections between seemingly unrelated ideas, and combine them to bring something unique to the table."
+      ],
+      "tools": "Node.js, Express, MongoDB, Gemini API, Qdrant, Post-grace-sql , Supermemory-AI , Redis(basic) "
     }
   ],
   "projects": [
     {
+      "slug": "brainstorm",
+      "title": "Brainstorm",
+      "category": "flagship",
+      "summary": "Brainstorm  is A lightweight AI-powered chatbot it's usp is it gives users direct  access to their context",
+      "description": "Brainstorm  is A lightweight AI-powered chatbot it's usp is it gives users direct  access to their context",
+      "problem": "While using AI chatbots like ChatGPT, Claude, or Gemini, users often work through complex projects and make decisions over the course of a conversation. However, when a user changes a previous decision, the old one may remain in the conversation alongside the updated one.\n\nAs the conversation grows, the AI has to interpret an increasing amount of information, including outdated decisions and potentially conflicting context. This can lead to inconsistent responses, irrelevant information, and misunderstandings.\n\nAlthough existing AI tools offer ways to edit messages, manage memory, or provide instructions, users still lack a straightforward way to directly manage the context of an ongoing conversation.\n\nBrainstorm addresses this problem by giving users control over their project context. Users can organize their projects, update previous decisions, and manage the information the AI uses to generate responses. Instead of repeatedly correcting the AI through conversation, users can directly modify the context itself.",
+      "solution": "Brainstorm introduces a thread-based architecture to make project context more structured and manageable.\n\nWhen working on a project, users often need to handle multiple aspects of it, such as planning, design, development, and decision-making. Instead of keeping everything in one continuous conversation, Brainstorm allows users to organize their discussions into separate threads.\n\nOnce a user has finished discussing a specific topic or reached a decision, they can click Create Thread.\n\nThe conversation related to that topic is then sent to the Gemini API, which processes it and generates a concise summary containing the relevant information and decisions approved by the user. This summary becomes a thread.\n\nThreads serve as the smallest units of project context in Brainstorm. Each thread represents a specific part of the project's knowledge, making it easier to access and manage information without navigating through an entire conversation.\n\nBrainstorm provides users with direct access to these threads, allowing them to edit, update, or remove information whenever their decisions change.\n\nBy organizing project knowledge into independent, editable threads, Brainstorm makes context management more structured and gives users greater control over the information their AI uses.",
+      "technologies": [
+        "frontend(html,css,js)",
+        "Node.js",
+        "Express.js",
+        "Gemini-API",
+        "MongoDB",
+        "Redis",
+        "PostgreSQL",
+        "SupermemoryAI",
+        "Cloudinary"
+      ],
+      "features": [
+        "Thread Management: Users can create, edit, and delete threads. Once a thread is created, its summarized context is removed from the conversation's working memory, allowing users to move on to a new topic without carrying forward the previous discussion.",
+        "Context Management: Users can add information to the project's context through threads. They can create threads from existing conversations, which are summarized into relevant information, or manually add additional information to the context.",
+        "Reset Conversation: Users can reset a conversation to start fresh on the same topic within the same project. This clears the conversation's working memory without deleting the project's saved context.",
+        "Image Support: Users can send images along with their messages to provide additional visual context to the AI."
+      ],
+      "limitations": [
+        "Updating a thread may leave outdated or conflicting information in other related threads, causing the AI to rely on incorrect project context.",
+        "Currently limitated to only One Image and Only on Image Data-type",
+        "Depends upon gemini free teir api-key"
+      ],
+      "trade-offs": [
+        "Users need to organize conversations and decide when to create threads.",
+        "Users must maintain their context to prevent outdated or conflicting information."
+      ],
+      "learnings": [
+        "Learned how to coordinate and manage interactions between five different databases and data storage systems.",
+        "Learned the importance of focusing on and developing one feature at a time. Working on multiple features simultaneously can make development chaotic and difficult to manage."
+      ],
+      "images": [
+        {
+          "src": "/images/bs-1.png",
+          "alt": "preview of the Brainstorm interface",
+          "caption": "Chat with ai and create threads"
+        },
+        {
+          "src": "/images/bs-2.png",
+          "alt": "preview of the Brainstorm interface",
+          "caption": "Edit thread"
+        }
+      ],
+      "website": "",
+      "github": "https://github.com/atharv-skyris/Brainstorm-official",
+      "journey": "",
+      "youtube": "",
+      "instagram": "https://www.instagram.com/reel/DezDRUQt5PL/?utm_source=ig_web_copy_link&gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+    },
+    {
+      "slug": "explain-it",
+      "title": "ExplainIt",
+      "category": "archive",
+      "summary": "A browser extension that brings AI-powered text explanations, image search, and webpage summarization directly into your browsing experience.",
+      "description": "ExplainIt is a Chrome-compatible browser extension designed to make exploring and understanding web content easier. It allows users to highlight text and request contextual explanations, right-click images to search for them, and summarize entire webpages without leaving the current tab. By integrating these actions into the browser's context menu and using Google's Gemini API for AI-powered capabilities, ExplainIt reduces the need to switch between multiple tabs and tools while browsing.",
+      "problem": "While browsing the web, users frequently encounter unfamiliar concepts, complex explanations, and information spread across lengthy webpages. Finding relevant images can also require opening separate search tools or manually searching for them.\n\nUnderstanding unfamiliar text often involves copying it into an AI chatbot or searching for definitions in another tab. This interrupts the reading process and removes the selected content from its original context.\n\nSimilarly, summarizing lengthy webpages requires manually extracting content and providing it to an external tool. Finding information about an image can also involve additional steps.\n\nThese small interruptions make browsing less efficient and fragment the overall experience.",
+      "solution": "ExplainIt brings multiple AI-assisted browsing capabilities directly into the browser through a simple context-menu workflow.\n\nUsers can highlight text and select Explain with ExplainIt to receive an explanation. The extension collects the selected text along with an excerpt of the current webpage and sends both to Google's Gemini API. This allows the model to interpret the selected content in its original context rather than treating it as an isolated piece of text.\n\nUsers can also right-click images to search for them, making image discovery accessible directly from the webpage.\n\nFor longer content, ExplainIt can summarize the current webpage, helping users understand its main points without manually extracting and submitting the content to an external AI tool.\n\nThe extension also supports a keyboard shortcut (Ctrl+Shift+E) for triggering text explanations. Generated explanations are displayed in an overlay on the current webpage, keeping the browsing experience uninterrupted.\n\nBy combining contextual text explanation, image search, and webpage summarization, ExplainIt brings several useful content-discovery and understanding workflows into a single browser extension.",
+      "technologies": [
+        "JavaScript",
+        "Chrome Extension APIs",
+        "Chrome Storage Sync API",
+        "Gemini API",
+        "npm"
+      ],
+      "features": [
+        "Contextual Text Explanation: Highlight text and request an AI-generated explanation using the surrounding webpage context.",
+        "Image Search: Right-click an image on a webpage to initiate an image search directly from the browser.",
+        "Webpage Summarization: Generate a summary of the current webpage to understand its main content more quickly.",
+        "Right-Click Integration: Access ExplainIt's capabilities directly through browser context-menu actions.",
+        "Keyboard Shortcut: Trigger text explanations using Ctrl+Shift+E.",
+        "In-Page Explanation Overlay: Display generated explanations in an overlay without requiring users to switch tabs.",
+        "API Key Configuration: Configure a personal Gemini API key through the extension's toolbar interface.",
+        "Model Configuration: Keep the default Gemini model or select a different model through the extension settings."
+      ],
+      "limitations": [
+        "Content scripts cannot run on certain highly restricted browser pages.",
+        "Requires users to provide their own Gemini API key.",
+        "The quality and accuracy of AI-generated explanations and summaries depend on the selected Gemini model and available context."
+      ],
+      "trade-offs": [
+        "Sending webpage excerpts alongside selected text improves contextual understanding but increases the amount of information sent to the Gemini API.",
+        "Using a user-provided API key avoids requiring a centralized API service but introduces an initial configuration step.",
+        "Displaying explanations in an overlay preserves the browsing workflow but limits the available space for longer responses.",
+        "Providing multiple browser-based capabilities through context-menu actions keeps the interface lightweight but makes discoverability dependent on users knowing these actions exist."
+      ],
+      "learnings": [],
+      "images": [
+        {
+          "src": "/images/explain-it-1.png",
+          "alt": "preview of the explainIt interface",
+          "caption": "Concept preview"
+        },
+        {
+          "src": "/images/explain-it-2.png",
+          "alt": "preview of the explainIt interface",
+          "caption": "Concept preview"
+        }
+      ],
+      "website": "",
+      "github": "https://github.com/atharv-skyris/explainIt",
+      "journey": "",
+      "youtube": "https://www.youtube.com/watch?v=h1_2bvBDktA",
+      "instagram": ""
+    },
+    {
       "slug": "mirrors",
       "title": "Mirrors",
-      "category": "flagship",
-      "summary": "An AI memory and note retrieval system for students.",
-      "description": "Mirrors helps students retrieve useful ideas from their notes. A knowledge graph feeds the model clean, approved threads so answers stay focused.",
-      "problem": "Student notes and past conversations can be difficult to search, and irrelevant context can make AI answers noisy.",
-      "solution": "Mirrors organizes knowledge into a graph and gives the model only approved, relevant threads to answer from.",
+      "category": "archive",
+      "summary": "A natural-language image search and retrieval application.",
+      "description": "Mirrors is a web application designed to help users find and retrieve media files through natural-language search. Users can upload images into folders and search for the files they need using everyday language.",
+      "problem": "Finding a specific file among large collections of images and other media can be time-consuming and frustrating. Traditional file organization often requires users to remember filenames or manually browse through folders.",
+      "solution": "Mirrors allows users to organize their media files into folders and retrieve them through natural-language queries. Instead of relying only on filenames or manually browsing folders, users can describe what they are looking for.",
       "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
         "Node.js",
-        "MongoDB",
-        "Gemini",
+        "Express.js",
+        "Gemini API",
         "Qdrant"
       ],
+      "features": [
+        "Natural-Language Search: Users can search for images using everyday language instead of relying only on filenames.",
+        "Image Upload: Users can upload their images to the application for retrieval.",
+        "Folder Organization: Users can organize uploaded images into respective folders to keep their media collection structured.",
+        "Image Retrieval: Users can search for and retrieve relevant images from their uploaded collection.",
+        "Extensible Media Platform: The application is designed to support additional media types, such as PDFs, videos, and audio, in future development."
+      ],
+      "limitations": [
+        "Currently supports image search and retrieval only. Support for PDFs, videos, and audio is planned but not implemented.",
+        "The application requires configuration of external services and credentials, including the Gemini API and Qdrant.",
+        "The README does not describe a deployed production version or provide a public live-demo URL."
+      ],
+      "trade-offs": [
+        "Users need to upload and organize their images into folders before searching their collection.",
+        "Natural-language search depends on the application's AI and retrieval infrastructure rather than functioning as a simple offline filename search.",
+        "The current image-only scope keeps the initial implementation focused, but limits the types of media users can search.",
+        "Using external AI and vector-search services reduces the need to build those capabilities from scratch, but introduces setup requirements and dependency on those services."
+      ],
       "images": [
         {
-          "src": "/images/mirrors-notes.svg",
-          "alt": "Temporary illustrative Mirrors notes and answer interface",
-          "caption": "Temporary concept preview"
-        }
-      ],
-      "github": "https://github.com/",
-      "githubTemporary": true,
-      "website": "https://example.com/",
-      "websiteTemporary": true,
-      "journey": "Mirrors began as a hackathon idea: what if students could ask questions about what they had learned and get useful answers from their own notes? The first challenge was not simply connecting a language model to stored text. Notes accumulate quickly, and giving a model too much unrelated context can make its answers less focused. I wanted the system to remember useful ideas while keeping irrelevant material out of the conversation. That question became the starting point for Mirrors, an AI memory and note retrieval system for students. I began shaping the project around a knowledge graph, so related ideas could be connected instead of treated as isolated fragments. The graph provides a way to organize a student’s knowledge and find threads that are relevant to a question. Mirrors then passes only clean, approved threads to the model. This approach is intended to make the answer more grounded in the student’s own material and reduce noise from unrelated notes. The project has grown beyond its hackathon beginning and is still in active development. I continue to work on the system’s structure and on the relationship between stored notes, retrieval, and the model’s response. Mirrors is also part of my own learning: building it lets me explore how AI tools can support students without losing sight of the information they have collected. The goal is a memory system that feels useful and dependable, where a student can return to ideas they have already explored and build on them."
-    },
-    {
-      "slug": "skateflow",
-      "title": "Skateflow",
-      "category": "flagship",
-      "summary": "The website and promotion for my waveboarding academy.",
-      "description": "Skateflow is a skating academy that teaches waveboarding. I built its website and work on its promotion.",
-      "problem": "People interested in learning waveboarding need a clear way to discover the academy and its classes.",
-      "solution": "The website gives Skateflow an online presence, while promotion helps connect the academy with potential students.",
-      "technologies": [],
-      "images": [
+          "src": "/images/mirrors-1.png",
+          "alt": "preview of the mirrors interface",
+          "caption": "Concept preview"
+        },
         {
-          "src": "/images/skateflow-preview.svg",
-          "alt": "Temporary illustrative Skateflow waveboarding academy preview",
-          "caption": "Temporary concept preview"
+          "src": "/images/mirrors-2.png",
+          "alt": "preview of the mirrors interface",
+          "caption": "Concept preview"
         }
       ],
-      "website": "https://skateflow.vercel.app",
+      "github": "https://github.com/atharv-skyris/Mirrors-official",
+      "githubTemporary": false,
+      "website": "",
       "websiteTemporary": false,
-      "github": "https://github.com/",
-      "githubTemporary": true,
-      "journey": null
+      "journey": "",
+      "youtube": "https://www.youtube.com/watch?v=ChHxEk9KhFc",
+      "instagram": ""
     },
     {
-      "slug": "shree-architect",
-      "title": "Shree Architect site and SEO",
-      "category": "flagship",
-      "summary": "Technical SEO improvements for a local architect’s React website.",
-      "description": "Freelance work to improve search visibility for a local architect.",
-      "problem": "The React site needed better search crawlability and stronger local business signals.",
-      "solution": "I fixed crawlability, added local schema markup, set up Google Business Profile, and optimized images.",
-      "technologies": [
-        "React",
-        "Local SEO",
-        "Schema"
-      ],
-      "images": [
-        {
-          "src": "/images/shree-architect-preview.svg",
-          "alt": "Temporary illustrative Shree Architect website preview",
-          "caption": "Temporary concept preview"
-        }
-      ],
-      "website": "https://example.com/",
-      "websiteTemporary": true,
-      "github": "https://github.com/",
-      "githubTemporary": true,
-      "journey": null
-    },
-    {
-      "slug": "choksiwala-jewellers",
-      "title": "Choksiwala Jewellers",
+      "slug": "therapy-ai",
+      "title": "Therapy AI",
       "category": "archive",
-      "summary": "A portfolio website for a family jewellery business.",
-      "description": "A portfolio website created for a family jewellery business.",
-      "problem": "The business needed a dedicated place online to present its work.",
-      "solution": "I made a portfolio website to showcase the jewellery business.",
-      "technologies": [],
-      "images": [
-        {
-          "src": "/images/choksiwala-preview.svg",
-          "alt": "Temporary illustrative Choksiwala Jewellers portfolio preview",
-          "caption": "Temporary concept preview"
-        }
-      ],
-      "website": "https://example.com/",
-      "websiteTemporary": true,
-      "github": "https://github.com/",
-      "githubTemporary": true,
-      "journey": null
-    },
-    {
-      "slug": "ai-ml-math-roadmap",
-      "title": "AI and ML math roadmap",
-      "category": "archive",
-      "summary": "A self-guided study path toward fine-tuning 7B models locally with LoRA.",
-      "description": "An ongoing learning project covering the mathematics behind AI and machine learning.",
-      "problem": "Learning the foundations for model fine-tuning requires a structured path through several areas of mathematics.",
-      "solution": "I am working through linear algebra, calculus, probability, and optimization as a self-guided roadmap.",
+      "summary": "A stateful AI-powered mental health companion that uses long-term conversational memory and RAG to provide personalized, context-aware conversations.",
+      "description": "Therapy AI is an AI-powered mental health companion designed to provide personalized support through conversations that retain context across sessions. Unlike a basic chatbot that primarily relies on the current conversation, Therapy AI uses a dual-memory architecture combining Redis for short-term conversational history and Qdrant for long-term semantic memory. Through a custom Retrieval-Augmented Generation (RAG) pipeline, it retrieves relevant information from previous conversations and user-created notes to provide responses informed by the user's interaction history. The platform also integrates voice-to-text and text-to-speech capabilities, allowing users to interact through both text and voice.",
+      "problem": "Most basic AI chatbots have limited continuity across conversations. When a user starts a new session, important details from previous interactions may no longer be available to the model.\n\nThis becomes particularly limiting in mental-health-oriented applications, where understanding a person's concerns often requires remembering previous discussions, recurring topics, and personal context.\n\nAnother challenge is that simply storing conversation history does not solve the problem. Sending an entire conversation history to an LLM for every request can become inefficient as the amount of accumulated information grows.\n\nTherapy AI addresses these challenges by introducing a memory system that can retrieve relevant information from past interactions instead of relying entirely on the current conversation.",
+      "solution": "Therapy AI implements a stateful conversational architecture built around short-term memory, long-term semantic memory, and Retrieval-Augmented Generation.\n\nFor immediate conversational continuity, Redis stores short-term conversation history. This allows the system to maintain context while a conversation is in progress.\n\nFor long-term memory, Qdrant stores vector embeddings generated from user interactions and notes. When a user sends a new message, the system generates an embedding using Gemini's embedding models and performs semantic search against Qdrant to retrieve relevant past conversations and notes.\n\nThe retrieved information is combined with the recent conversation history from Redis and injected into the LLM's system prompt. Gemini then generates a response using both the current interaction and relevant information from previous sessions.\n\nUsers can also create and manage personal notes, which are indexed and made available to the retrieval pipeline. This extends the AI's accessible context beyond conversational messages.\n\nThe platform additionally supports voice-to-text and text-to-speech, allowing users to interact through spoken input and audio responses.\n\nThe backend follows an MVC architecture with a dedicated services layer for AI processing, memory retrieval, and database operations. This separates request handling from the underlying business logic and AI workflows.",
       "technologies": [
-        "Linear algebra",
-        "Calculus",
-        "Probability",
-        "Optimization",
-        "LoRA"
+        "Node.js",
+        "Express.js",
+        "Google Gemini API",
+        "Gemini Embedding Models",
+        "Qdrant",
+        "Redis",
+        "MongoDB",
+        "Mongoose",
+        "JWT Authentication",
+        "EJS",
+        "JavaScript",
+        "Vanilla CSS"
       ],
+      "features": [
+        "Stateful AI Conversations: Maintains conversational continuity using a dual-memory architecture combining Redis and Qdrant.",
+        "Short-Term Memory: Uses Redis to maintain recent conversation history and provide immediate conversational context.",
+        "Long-Term Semantic Memory: Stores vector embeddings in Qdrant, allowing the system to retrieve relevant information from previous conversations.",
+        "Retrieval-Augmented Generation: Retrieves semantically relevant memories and combines them with current conversation history before generating responses through Gemini.",
+        "Personalized Notes: Allows users to create and manage notes that are also indexed for retrieval and use as AI context.",
+        "Voice-to-Text: Supports audio input by converting speech into text suitable for AI processing.",
+        "Text-to-Speech: Converts AI-generated responses into audio for voice-based interaction.",
+        "Secure Authentication: Implements JWT-based authentication and password hashing for user accounts."
+      ],
+      "limitations": [
+        "The quality of personalized responses depends on the relevance and accuracy of retrieved memories.",
+        "Semantic retrieval may not always identify the most useful information from a user's history.",
+        "AI-generated responses can be inaccurate or inappropriate and should not be treated as professional mental health advice.",
+        "Voice interactions depend on the accuracy of the speech-processing pipeline.",
+        "The application depends on external services such as Gemini, Redis, and Qdrant."
+      ],
+      "trade-offs": [
+        "Using Redis for short-term memory and Qdrant for long-term memory separates immediate conversational context from persistent semantic retrieval, but introduces additional infrastructure and synchronization complexity.",
+        "Semantic search retrieves relevant memories without requiring the entire conversation history to be sent to the LLM, but retrieval quality depends on embedding quality and the relevance of indexed information.",
+        "Indexing user-created notes alongside conversations provides a broader source of context, but requires additional indexing and retrieval operations.",
+        "Voice integration makes interaction more flexible, but introduces audio-processing steps and additional dependencies.",
+        "Using Gemini for both embedding generation and response generation simplifies AI integration, but creates dependence on an external model provider."
+      ],
+      "learnings": [],
       "images": [
         {
-          "src": "/images/ai-math-roadmap-preview.svg",
-          "alt": "Temporary illustrative AI and ML math roadmap preview",
-          "caption": "Temporary concept preview"
+          "src": "/images/th-ai-1.png",
+          "alt": "preview of the Therapy AI interface",
+          "caption": "Concept preview"
+        },
+        {
+          "src": "/images/th-ai-2.png",
+          "alt": "preview of the Therapy AI interface",
+          "caption": "Concept preview"
+        },
+        {
+          "src": "/images/th-ai-3.png",
+          "alt": "preview of the Therapy AI interface",
+          "caption": "Concept preview"
         }
       ],
-      "website": "https://example.com/",
-      "websiteTemporary": true,
-      "github": "https://github.com/",
-      "githubTemporary": true,
-      "journey": null
+      "website": "",
+      "github": "https://github.com/atharv-skyris/therapyAi-Official",
+      "journey": "",
+      "youtube": "https://www.youtube.com/watch?v=3CS27TvApRw",
+      "instagram": ""
     }
   ],
   "faqs": [
     [
-      "What do you do?",
-      "I build websites and backend systems, help local businesses show up on Google, and run a skating academy. I also build AI tools like Mirrors."
+      "What services do you offer?",
+      "I build practical digital solutions, including websites, AI-powered applications, and interactive prototypes. My approach starts with understanding the problem, researching possible solutions, and turning ideas into functional products."
     ],
     [
-      "Can I hire you for a project?",
-      "Yes. I take freelance web development and SEO work, mostly for local businesses. Reach out from the Contact page."
+      "What are you currently focused on?",
+      "I'm currently exploring AI-powered prototyping and learning how to turn my ideas into working prototypes using AI tools. My focus is on understanding the technology behind my ideas, experimenting with different approaches, and bringing concepts to life."
     ],
     [
-      "What is Mirrors?",
-      "An AI-powered memory and note retrieval system for students. It began at a hackathon and I am still building it."
+      "Are you available for freelance projects or full-time roles?",
+      "Yes, I'm open to both freelance projects and full-time opportunities. I'm particularly interested in projects where I can contribute through creative problem-solving, AI-powered solutions, and building practical prototypes."
     ],
     [
-      "What is Skateflow?",
-      "A skating academy I run that teaches waveboarding. You can find it at skateflow.vercel.app."
+      "What is your typical development process?",
+      "I start by understanding the problem and the reason behind it. Once I have a clear understanding of what needs to be solved, I explore possible approaches and identify the most suitable solution. I then choose the technologies based on the requirements of the solution, build a prototype, and refine it through testing and iteration."
     ],
     [
-      "Why a gap year?",
-      "I want to build and learn at my own pace before college. I plan to join Scaler School of Technology next year."
-    ],
-    [
-      "What is the long-term plan?",
-      "A research lab where AI, electronics, music, robotics and quantum computing share one roof, inspired by Bell Labs and MIT Media Lab."
+      "How can we get started or schedule a call?",
+      "You can reach out to me through the contact section of this website or connect with me on LinkedIn. Share a brief overview of your idea, project, or opportunity, and we can discuss the details and decide on the next steps."
     ]
   ],
   "certificates": [

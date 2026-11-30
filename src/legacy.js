@@ -1,4 +1,4 @@
-import { getContent } from './data/contentStore.js';
+import { getContent, subscribeContent } from './data/contentStore.js';
 
 export function initPortfolio() {
 
@@ -77,7 +77,10 @@ export function initPortfolio() {
     pool.insertBefore(panel, document.querySelector(".tint"));
     function route(forced) {
       const id = typeof forced === "string" ? forced : location.hash.slice(1), content = getContent(), projects = content.projects;
-      const views = ["about", "projects", "contact", "faqs", "credentials", ...projects.map(p => `project/${p.slug}`), ...projects.filter(p => p.journey).map(p => `journey/${p.slug}`)];
+      const showCredentials = content.showCredentials === true;
+      const credentialsLink = document.querySelector('.credentials-nav');
+      if (credentialsLink) credentialsLink.hidden = !showCredentials;
+      const views = ["about", "projects", "contact", "faqs", ...(showCredentials ? ["credentials"] : []), ...projects.map(p => `project/${p.slug}`), ...projects.filter(p => p.journey).map(p => `journey/${p.slug}`)];
       const on = views.includes(id);
       currentRoute = id;
       panel.classList.toggle("open", on); scrim.classList.toggle("on", on); bear.classList.toggle("deep", on); navwrap.classList.toggle("hide", on);
@@ -94,7 +97,9 @@ export function initPortfolio() {
     addEventListener("resize", setPH);
     const subIO = new IntersectionObserver(es => { es.forEach(e => e.target.classList.toggle("in", e.isIntersecting)); setTimeout(measureText, 750) }, { root: $("pbody"), threshold: .35 });
     document.querySelectorAll(".sub").forEach(el => subIO.observe(el));
-    addEventListener("hashchange", () => route()); route(location.hash.slice(1) || "about");
+    addEventListener("hashchange", () => route());
+    subscribeContent(() => route(location.hash.slice(1) || currentRoute));
+    route(location.hash.slice(1) || "about");
     $("pbody").addEventListener("scroll", () => { if (!pend) { pend = 1; requestAnimationFrame(() => { pend = 0; measureText() }) } }, { passive: true });
     addEventListener("resize", measureText); panel.addEventListener("toggle", measureText, true);
     if (document.fonts) document.fonts.ready.then(measureText);
