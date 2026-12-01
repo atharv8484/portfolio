@@ -8,21 +8,11 @@ export function initPortfolio() {
     let W = innerWidth, H = innerHeight, S = bear.offsetWidth;
     const pos = { x: W * .2, y: H * .6 }, vel = { x: 0, y: 0 }, target = { x: W * .2, y: H * .6 };
     let navOn = true, hasPointer = false, last = performance.now(), lastRip = 0, lastIdle = 0;
-    let skeletonClicks = [];
 
     addEventListener("resize", () => { W = innerWidth; H = innerHeight; S = bear.offsetWidth });
     addEventListener("pointermove", e => { target.x = e.clientX; target.y = e.clientY; hasPointer = true });
     addEventListener("pointerdown", e => {
       if (e.target.closest && e.target.closest(".panel.open")) return;
-      if (navOn) {
-        const r = bear.getBoundingClientRect();
-        if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
-          const nowClick = performance.now();
-          skeletonClicks = skeletonClicks.filter(time => nowClick - time < 2500);
-          skeletonClicks.push(nowClick);
-          if (skeletonClicks.length >= 5) { skeletonClicks = []; dispatchEvent(new Event('admin:open')); }
-        }
-      }
       target.x = e.clientX; target.y = e.clientY; hasPointer = true;
       ripple(e.clientX, e.clientY, S * .55); ripple(pos.x, pos.y + S * .15, S * .85); heart();
     });
@@ -77,9 +67,15 @@ export function initPortfolio() {
     pool.insertBefore(panel, document.querySelector(".tint"));
     function route(forced) {
       const id = typeof forced === "string" ? forced : location.hash.slice(1), content = getContent(), projects = content.projects;
-      const showCredentials = content.showCredentials === true;
+      const showCertificates = content.showCertificates === true;
+      const showAchievements = content.showAchievements === true;
+      const showCredentials = showCertificates || showAchievements;
       const credentialsLink = document.querySelector('.credentials-nav');
       if (credentialsLink) credentialsLink.hidden = !showCredentials;
+      const certificatesLabel = credentialsLink?.querySelector('[data-depth="Certificates &"]');
+      const achievementsLabel = credentialsLink?.querySelector('[data-depth="Achievements"]');
+      if (certificatesLabel) certificatesLabel.hidden = !showCertificates;
+      if (achievementsLabel) achievementsLabel.hidden = !showAchievements;
       const views = ["about", "projects", "contact", "faqs", ...(showCredentials ? ["credentials"] : []), ...projects.map(p => `project/${p.slug}`), ...projects.filter(p => p.journey).map(p => `journey/${p.slug}`)];
       const on = views.includes(id);
       currentRoute = id;
@@ -90,7 +86,7 @@ export function initPortfolio() {
       $("resume-download").hidden = id !== "about";
       navOn = !on; if (on) $("pbody").scrollTop = 0; setPH(); buildText();
       const projectSlug = id.split("/")[1], project = projects.find(item => item.slug === projectSlug);
-      const title = id === "credentials" ? "Certificates & Achievements" : id.startsWith("project/") ? project?.title : id.startsWith("journey/") ? `${project?.title || "Project"} journey` : id[0]?.toUpperCase() + id.slice(1);
+      const title = id === "credentials" ? [showCertificates && "Certificates", showAchievements && "Achievements"].filter(Boolean).join(" & ") : id.startsWith("project/") ? project?.title : id.startsWith("journey/") ? `${project?.title || "Project"} journey` : id[0]?.toUpperCase() + id.slice(1);
       document.title = on ? `${title} | Atharv` : "Atharv | Portfolio";
     }
     function setPH() { const b = $("pbody"); b.style.setProperty("--ph", Math.max(240, b.clientHeight - 50) + "px"); requestAnimationFrame(() => { b.style.setProperty("--ph", Math.max(240, b.clientHeight - 50) + "px"); measureText() }) }
@@ -103,10 +99,6 @@ export function initPortfolio() {
     $("pbody").addEventListener("scroll", () => { if (!pend) { pend = 1; requestAnimationFrame(() => { pend = 0; measureText() }) } }, { passive: true });
     addEventListener("resize", measureText); panel.addEventListener("toggle", measureText, true);
     if (document.fonts) document.fonts.ready.then(measureText);
-    function openSection(id) {
-      try { location.hash = id } catch (_) { }
-      if (location.hash.slice(1) !== id) route(id);
-    }
     function goHome() {
       try { history.replaceState(null, "", location.pathname + location.search) } catch (_) { try { location.hash = "" } catch (__) { } }
       route("");
@@ -128,7 +120,7 @@ export function initPortfolio() {
       { ids: ["sk-legs"], ox: 63, oy: 71.7, dist: 1.1, lift: .3, rot: 400 }
     ];
     function skShow(on) { ["head", "sk-ribs", "sk-arms", "sk-legs"].forEach(id => { $(id).style.visibility = on ? "" : "hidden" }) }
-    function breakSkeleton(nx, ny, link) {
+    function breakSkeleton(nx, ny) {
       broken = true;
       const half = S / 2, bx = pos.x - half, by = pos.y - half, base = Math.atan2(ny, nx), pieces = [];
       SKP.forEach(sp => {
@@ -160,9 +152,6 @@ export function initPortfolio() {
         ripple(pos.x, pos.y + S * .2, S * .8); heart();
         broken = false;
       }, 1720);
-      // a few seconds later, open the section whose word it crashed into
-      const target = link && link.el && link.el.hash ? link.el.hash.slice(1) : "";
-      setTimeout(() => { if (target && navOn) openSection(target) }, 1200);
     }
 
     function tick(now) {
@@ -194,7 +183,7 @@ export function initPortfolio() {
             if (hit > 1.5) {
               const p = Math.min(hit, 9);
               sq.vz += .012 * p; sq.vr -= nx * p * .5; sq.h = Math.abs(nx) > Math.abs(ny);
-              if (hit >= BREAK && !broken) breakSkeleton(nx, ny, l);
+              if (hit >= BREAK && !broken) breakSkeleton(nx, ny);
               if (now - l.cool > 350) {
                 l.cool = now; l.on = true;
                 l.vx -= nx * p * .7; l.vy -= ny * p * .7; l.vz += .006 * p * l.zk;

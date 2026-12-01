@@ -1240,6 +1240,25 @@
   display: none !important;
 }
 
+.nav a.credentials-nav [hidden] {
+  display: none !important;
+}
+
+.admin-visibility-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 10px 0;
+  color: #254f65;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.admin-visibility-toggle input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
 .admin-backdrop {
   position: fixed;
   inset: 0;

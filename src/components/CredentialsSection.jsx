@@ -84,21 +84,21 @@ function DraggableSlider({ title, items, type }) {
 }
 
 export default function CredentialsSection() {
-  const { certificates, achievements } = usePortfolioContent();
+  const { certificates, achievements, showCertificates, showAchievements } = usePortfolioContent();
   return (
     <article data-sec="credentials" hidden className="credentials-section">
-      <section className="sub credential-stage">
+      {showCertificates && <section className="sub credential-stage">
         <h1>Certificates</h1>
         <DraggableSlider title="Certificates" items={certificates} type="certificate" />
         <div className="scroll-cue" aria-label="Scroll">
           <span>Scroll</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </div>
-      </section>
-      <section className="sub credential-stage">
+      </section>}
+      {showAchievements && <section className="sub credential-stage">
         <h1>Achievements</h1>
         <DraggableSlider title="Achievements" items={achievements} type="achievement" />
-      </section>
+      </section>}
     </article>
   );
 }

@@ -11,9 +11,9 @@
     {
       "title": "Strengths",
       "strengths": [
-        "I have a fighter's mindset. I believe growth comes from taking action, especially when things feel unfamiliar or challenging. While approaching local businesses to offer website development services, I pushed myself to start conversations, step outside my comfort zone, and take responsibility for my decisions. I don't wait for confidence to arrive; I build it through action.",
-        "I believe in taking ownership of my responsibilities. When I commit to a project, I take its outcome seriously and remain accountable for my decisions. I value transparency, honest communication, and the willingness to address challenges directly rather than avoid them.",
-        "I consider observation one of my strengths. I notice possibilities beyond the conventional uses of things, recognize connections between seemingly unrelated ideas, and combine them to develop creative and unconventional solutions."
+        "I have a fighter's mindset. I don't let fear hold back my growth; I face it and push through, even when it's uncomfortable. During a project where I approached local businesses to sell websites, I challenged myself to start conversations despite feeling nervous and anxious. As the person responsible for every decision, I was afraid of taking responsibility, but I kept moving forward. I don't wait for confidence to arrive; I build it through action.",
+        "In a project, I can't guarantee anyone whether it will succeed or fail. But if the project fails, I won't run away from my responsibilities.A similar situation happened when my friend and I were building an e-commerce website. I was responsible for managing the backend, but in the end, I couldn't complete it, and we couldn't launch the website. However, I wasn't afraid to take responsibility for the failure and my mistakes. I was ready to confront the shop owner and explain why we couldn't complete the website.",
+        "I consider my observation skills one of my strengths. I can see possibilities beyond the usual uses of things, notice connections between seemingly unrelated ideas, and combine them to bring something unique to the table."
       ],
       "tools": "Node.js, Express, MongoDB, Gemini API, Qdrant, Post-grace-sql , Supermemory-AI , Redis(basic) "
     }
@@ -292,6 +292,7 @@
       "image": "/images/certificate-seo.svg"
     }
   ],
+  "showCertificates": false,
   "achievements": [
     {
       "title": "Hackathon project showcase",
@@ -306,6 +307,7 @@
       "detail": "Example milestone · replace with your achievement"
     }
   ],
+  "showAchievements": false,
   "socials": {
     "instagram": "https://www.instagram.com/your-handle/",
     "email": "mailto:you@example.com",
