@@ -30,7 +30,7 @@ export default function ContactSection() {
       <ul className="links contact-links">
         {links.map((link) => (
           <li key={link.type}>
-            <a className={`contact-app-link contact-app-${link.type}`} href={link.href} aria-label={link.label} target={link.type === 'email' ? undefined : '_blank'} rel={link.type === 'email' ? undefined : 'noopener noreferrer'}>
+            <a className={`contact-app-link contact-app-${link.type}`} href={link.href} aria-label={link.label} target="_blank" rel="noopener noreferrer">
               <span className="contact-icon"><ContactIcon type={link.type} /></span>
               <span className="contact-app-name">{link.label}</span>
             </a>

@@ -111,7 +111,7 @@ export function initPortfolio() {
     $("close").addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); goBack() });
     addEventListener("keydown", e => { if (e.key === "Escape" && panel.classList.contains("open")) goHome() });
 
-    const BREAK = 10; let broken = false;
+    const BREAK = 25; let broken = false;
     // hit the nav words hard enough and the skeleton (not the float) breaks into head, ribs and legs,
     // then the three pieces fly back and snap together again
     const SKP = [
